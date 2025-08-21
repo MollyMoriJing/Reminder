@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="200"
+        x:Class="ReminderApp.Views.DeleteConfirmationDialog"
+        Title="Confirm Delete"
+        Width="400" Height="200"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Styles>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#DC3545"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="#F3F2F1"/>
+            <Setter Property="Foreground" Value="#323130"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Message -->
+        <StackPanel Grid.Row="0" VerticalAlignment="Center" Spacing="16">
+            <TextBlock Text="⚠️" FontSize="48" HorizontalAlignment="Center"/>
+            <TextBlock Text="{Binding ConfirmationMessage}" 
+                       FontSize="16" 
+                       TextWrapping="Wrap" 
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"/>
+            <TextBlock Text="This action cannot be undone." 
+                       FontSize="12" 
+                       Foreground="#666"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Spacing="12" Margin="0,20,0,0">
+            <Button Classes="secondary" Command="{Binding CancelCommand}">
+                Cancel
+            </Button>
+            <Button Classes="primary" Command="{Binding ConfirmDeleteCommand}">
+                Delete
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
+

@@ -1,0 +1,343 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:utils="clr-namespace:ReminderApp.Utils"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
+        x:Class="ReminderApp.Views.MainWindow"
+        Title="Daily Reminder App"
+        Width="1000" Height="700"
+        MinWidth="800" MinHeight="600"
+        >
+
+    <Window.Styles>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#C8A2C8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="#E6D3E6"/>
+            <Setter Property="Foreground" Value="#9D7C9D"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        
+        <Style Selector="TextBlock.header">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+
+        <!-- ListBox styling to remove default selection appearance -->
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+        
+        <Style Selector="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+        
+        <Style Selector="ListBoxItem:selected">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        
+        <Style Selector="ListBoxItem:selected Border">
+            <Setter Property="BorderBrush" Value="#C8A2C8"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        
+        <Style Selector="ListBoxItem:pointerover">
+            <Setter Property="Background" Value="#F0E6F0"/>
+        </Style>
+
+        <!-- Macaron color palette for genre labels -->
+        <Style Selector="Border.genre-work">
+            <Setter Property="Background" Value="#B8D4F0"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style Selector="Border.genre-personal">
+            <Setter Property="Background" Value="#F5D5B8"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style Selector="Border.genre-health">
+            <Setter Property="Background" Value="#C8E6C8"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style Selector="Border.genre-finance">
+            <Setter Property="Background" Value="#F5E6A3"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style Selector="Border.genre-social">
+            <Setter Property="Background" Value="#D4C5F9"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style Selector="Border.genre-education">
+            <Setter Property="Background" Value="#D4C5F9"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+        
+        <Style Selector="Border.genre-other">
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#C8A2C8" Padding="20,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="📅" FontSize="24" VerticalAlignment="Center"/>
+                    <TextBlock Text="A Simple Reminder!" Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="primary" Command="{Binding AddReminderCommand}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="➕"/>
+                            <TextBlock Text="Add Reminder"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="secondary" Command="{Binding RefreshCommand}">
+                        <TextBlock Text="🔄"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Panel - Today's Reminders -->
+            <Border Grid.Column="0" Classes="card" Margin="0,0,16,0">
+                <StackPanel>
+                    <TextBlock Text="Today's Reminders" Classes="header" Foreground="#9D7C9D"/>
+                    
+                    <ScrollViewer Height="200">
+                        <ItemsControl ItemsSource="{Binding TodayReminders}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F0E6F0" CornerRadius="6" Padding="12,8" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding FormattedDateTime}" FontSize="12" Foreground="#9D7C9D" Margin="0,4,0,0"/>
+                                            <TextBlock Text="{Binding Category}" FontSize="11" Foreground="#C8A2C8" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    
+                    <TextBlock Text="Upcoming Reminders" Classes="header" Margin="0,16,0,0" Foreground="#9D7C9D"/>
+                    
+                    <ScrollViewer Height="200">
+                        <ItemsControl ItemsSource="{Binding UpcomingReminders}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F5F0F5" CornerRadius="6" Padding="12,8" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding FormattedDateTime}" FontSize="12" Foreground="#9D7C9D" Margin="0,4,0,0"/>
+                                            <TextBlock Text="{Binding Category}" FontSize="11" Foreground="#C8A2C8" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <!-- Right Panel - Main Reminder List -->
+            <Border Grid.Column="1" Classes="card">
+                <StackPanel>
+                    <!-- Search and Filter Controls -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,0,0,16">
+                        <TextBox Grid.Column="0" 
+                                 Text="{Binding SearchText}" 
+                                 Watermark="Search reminders..."
+                                 Margin="0,0,8,0"/>
+                        
+                        <ComboBox Grid.Column="1" 
+                                  ItemsSource="{Binding Categories}" 
+                                  SelectedItem="{Binding SelectedCategory}"
+                                  Width="120"
+                                  Margin="0,0,8,0"/>
+                        
+                        <ComboBox Grid.Column="2" 
+                                  ItemsSource="{Binding PriorityLevels}" 
+                                  SelectedItem="{Binding SelectedPriority}"
+                                  Width="100"
+                                  Margin="0,0,8,0"/>
+                        
+                        <CheckBox Grid.Column="3" 
+                                  Content="Show Completed" 
+                                  IsChecked="{Binding ShowCompleted}"
+                                  VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- Events Table Title -->
+                    <Border Background="#F0E6F0" CornerRadius="8" Padding="16,12" Margin="0,0,0,16">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <TextBlock Text="📅" FontSize="20" VerticalAlignment="Center"/>
+                            <TextBlock Text="Events &amp; Reminders" FontSize="18" FontWeight="Bold" Foreground="#9D7C9D" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Enhanced Reminders Table -->
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Table Headers -->
+                        <Grid Grid.Row="0" ColumnDefinitions="120,80,*,100,80,100,100" Margin="0,0,0,8">
+                            <TextBlock Grid.Column="0" Text="Date" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="Time" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="Event Name" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="3" Text="Genre" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="4" Text="Importance" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="5" Text="Status" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="6" Text="Countdown" FontWeight="Bold" Foreground="#9D7C9D" 
+                                       HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Grid>
+                        
+                        <!-- Table Content -->
+                        <ListBox Grid.Row="1" 
+                                 ItemsSource="{Binding Reminders}"
+                                 SelectedItem="{Binding SelectedReminder}"
+                                 MaxHeight="400"
+                                 DoubleTapped="OnReminderDoubleClick">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F5F0F5" CornerRadius="6" Padding="12,8" Margin="0,0,0,4" 
+                                            BorderThickness="1" BorderBrush="#E0D0E0">
+                                        <Grid ColumnDefinitions="120,80,*,100,80,100,100">
+                                            <!-- Date -->
+                                            <TextBlock Grid.Column="0" Text="{Binding FormattedDate}" 
+                                                       VerticalAlignment="Center" FontSize="12" Foreground="#9D7C9D"/>
+                                            
+                                            <!-- Time -->
+                                            <TextBlock Grid.Column="1" Text="{Binding FormattedTime}" 
+                                                       VerticalAlignment="Center" FontSize="12" Foreground="#9D7C9D"/>
+                                            
+                                            <!-- Event Name -->
+                                            <TextBlock Grid.Column="2" Text="{Binding Title}" 
+                                                       VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            
+                                            <!-- Genre/Category -->
+                                            <Border Grid.Column="3" Background="{Binding Category, Converter={x:Static utils:CategoryToColorConverter.Instance}}" 
+                                                     CornerRadius="12" Padding="6,2" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding Category, Converter={x:Static utils:CategoryToTextConverter.Instance}}" FontSize="11" Foreground="White" 
+                                                           FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            
+                                            <!-- Importance/Priority -->
+                                            <Border Grid.Column="4" Background="{Binding Priority, Converter={x:Static utils:PriorityToColorConverter.Instance}}" 
+                                                     CornerRadius="12" Padding="6,2" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding Priority, Converter={x:Static utils:PriorityToTextConverter.Instance}}" FontSize="11" Foreground="White" 
+                                                           FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            
+                                            <!-- Status -->
+                                            <Border Grid.Column="5" Background="{Binding Status, Converter={x:Static utils:StatusToColorConverter.Instance}}" 
+                                                     CornerRadius="12" Padding="6,2" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding Status}" FontSize="11" Foreground="White" 
+                                                           FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            
+                                            <!-- Countdown -->
+                                            <TextBlock Grid.Column="6" Text="{Binding CountdownText}" 
+                                                       VerticalAlignment="Center" FontSize="11" 
+                                                       Foreground="{Binding Status, Converter={x:Static utils:StatusToColorConverter.Instance}}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+
+                    <!-- Action Buttons -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,16,0,0">
+                        <Button Classes="secondary" Command="{Binding EditReminderCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="✏️"/>
+                                <TextBlock Text="Edit"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button Classes="secondary" Command="{Binding MarkCompletedCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="✅"/>
+                                <TextBlock Text="Complete"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button Classes="secondary" Command="{Binding UndoCompletedCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="↩️"/>
+                                <TextBlock Text="Undo"/>
+                            </StackPanel>
+                        </Button>
+                        
+                        <Button Classes="secondary" Command="{Binding DeleteReminderCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="🗑️"/>
+                                <TextBlock Text="Delete"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ReminderApp.Views.DeleteRecurringConfirmationDialog"
+        Title="Delete Reminder" Width="450" Height="250" CanResize="False" WindowStartupLocation="CenterOwner">
+    
+    <Window.Styles>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="#F3F2F1"/>
+            <Setter Property="Foreground" Value="#323130"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Content -->
+        <StackPanel Grid.Row="0" Spacing="16">
+            <TextBlock Text="Delete Reminder" FontSize="20" FontWeight="Bold" Margin="0,0,0,8"/>
+            
+            <TextBlock Text="{Binding ConfirmationMessage}" TextWrapping="Wrap" FontSize="14"/>
+            
+            <Border Background="#FFF3E0" BorderBrush="#FFB74D" BorderThickness="1" CornerRadius="4" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="⚠️ This action cannot be undone." FontWeight="SemiBold" Foreground="#E65100"/>
+                    <TextBlock Text="Please choose your deletion option:" FontSize="12"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Deletion Options -->
+            <StackPanel Spacing="8" Margin="0,8,0,0">
+                <RadioButton Content="Delete this event only" 
+                             IsChecked="{Binding DeleteSingleEvent}"
+                             GroupName="DeleteOption"/>
+                <RadioButton Content="Delete entire series of events" 
+                             IsChecked="{Binding DeleteEntireSeries}"
+                             GroupName="DeleteOption"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Spacing="12" Margin="0,20,0,0">
+            <Button Classes="secondary" Command="{Binding CancelCommand}">
+                Cancel
+            </Button>
+            <Button Classes="primary" Command="{Binding ConfirmDeleteCommand}">
+                Delete
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

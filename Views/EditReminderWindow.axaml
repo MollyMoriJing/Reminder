@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="650"
+        x:Class="ReminderApp.Views.EditReminderWindow"
+        Title="Edit Reminder"
+        Width="500" Height="650"
+        MinWidth="450" MinHeight="600"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Styles>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="#F3F2F1"/>
+            <Setter Property="Foreground" Value="#323130"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        
+        <Style Selector="Button.danger">
+            <Setter Property="Background" Value="#DC3545"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        
+        <Style Selector="TextBox, ComboBox, DatePicker, TimePicker">
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Form Content -->
+        <ScrollViewer Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Edit Reminder" FontSize="24" FontWeight="Bold" Margin="0,0,0,24"/>
+                
+                <!-- Title -->
+                <TextBlock Text="Title *" Classes="label"/>
+                <TextBox Text="{Binding Title}" 
+                         Watermark="Enter reminder title..."
+                         MaxLength="200"/>
+                
+                <!-- Description -->
+                <TextBlock Text="Description" Classes="label"/>
+                <TextBox Text="{Binding Description}" 
+                         Watermark="Enter reminder description (optional)..."
+                         MaxLength="1000"
+                         AcceptsReturn="True"
+                         Height="80"/>
+                
+                <!-- Date and Time -->
+                <TextBlock Text="Date *" Classes="label"/>
+                <DatePicker SelectedDate="{Binding ReminderDate}" Margin="0,0,0,16"/>
+                
+                <TextBlock Text="Time *" Classes="label"/>
+                <TimePicker SelectedTime="{Binding ReminderTime}" Margin="0,0,0,16"/>
+                
+                <!-- Priority -->
+                <TextBlock Text="Priority *" Classes="label"/>
+                <ComboBox ItemsSource="{Binding PriorityLevels}" 
+                          SelectedItem="{Binding Priority}"/>
+                
+                <!-- Category -->
+                <TextBlock Text="Category *" Classes="label"/>
+                <ComboBox ItemsSource="{Binding Categories}" 
+                          SelectedItem="{Binding Category}"/>
+                
+                <!-- Recurring Options -->
+                <CheckBox Content="Make this reminder recurring" 
+                          IsChecked="{Binding IsRecurring}"
+                          Margin="0,8,0,16"/>
+                
+                <Grid IsVisible="{Binding IsRecurring}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0" Text="Recurrence:" 
+                               Classes="label" 
+                               VerticalAlignment="Center"
+                               Margin="0,0,16,0"/>
+                    
+                    <ComboBox Grid.Column="1" 
+                              ItemsSource="{Binding RecurrenceTypes}" 
+                              SelectedItem="{Binding RecurrenceType}"
+                              IsEnabled="{Binding IsRecurring}"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Spacing="12">
+            <Button Classes="danger" Command="{Binding DeleteCommand}">
+                Delete
+            </Button>
+            <Button Classes="secondary" Command="{Binding CancelCommand}">
+                Cancel
+            </Button>
+            <Button Classes="primary" Command="{Binding SaveCommand}">
+                Save Changes
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

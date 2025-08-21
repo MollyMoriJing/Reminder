@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="300"
+        x:Class="ReminderApp.Views.SnoozeOptionsDialog"
+        Title="Snooze Reminder"
+        Width="400" Height="300"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Title -->
+        <TextBlock Grid.Row="0" 
+                   Text="When would you like to be reminded again?"
+                   TextWrapping="Wrap"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+        
+        <!-- Snooze Options -->
+        <StackPanel Grid.Row="1" Spacing="16" VerticalAlignment="Center">
+            <RadioButton Content="5 minutes"
+                         IsChecked="{Binding Snooze5Minutes}"
+                         Command="{Binding Snooze5MinutesCommand}"/>
+            
+            <RadioButton Content="15 minutes"
+                         IsChecked="{Binding Snooze15Minutes}"
+                         Command="{Binding Snooze15MinutesCommand}"/>
+            
+            <RadioButton Content="1 hour"
+                         IsChecked="{Binding Snooze1Hour}"
+                         Command="{Binding Snooze1HourCommand}"/>
+            
+            <RadioButton Content="3 hours"
+                         IsChecked="{Binding Snooze3Hours}"
+                         Command="{Binding Snooze3HoursCommand}"/>
+            
+            <RadioButton Content="1 day"
+                         IsChecked="{Binding Snooze1Day}"
+                         Command="{Binding Snooze1DayCommand}"/>
+            
+            <RadioButton Content="Custom time"
+                         IsChecked="{Binding SnoozeCustom}"
+                         Command="{Binding SnoozeCustomCommand}"/>
+        </StackPanel>
+        
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" 
+                    Spacing="12"
+                    Margin="0,20,0,0">
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    Classes="secondary"/>
+            
+            <Button Content="Snooze"
+                    Command="{Binding SnoozeCommand}"
+                    Classes="primary"/>
+        </StackPanel>
+    </Grid>
+</Window>
